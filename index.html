@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Hijau</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      line-height: 1.6;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .hero {
+      background: url('https://source.unsplash.com/1600x900/?vegetable') center/cover no-repeat;
+      height: 50vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      color: white;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    section {
+      padding: 2rem 1rem;
+      max-width: 768px;
+      margin: auto;
+    }
+
+    .features {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .feature {
+      background: white;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    .feature i {
+      font-size: 1.5rem;
+      color: #4CAF50;
+    }
+
+    form {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    input, select {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 0.25rem;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 0.25rem;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #eee;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Dapur Hijau</h1>
+  </header>
+
+  <div class="hero">
+    <h1>Pesan Sayuran Segar Langsung dari Petani!</h1>
+  </div>
+
+  <section>
+    <h2>Kenapa Pilih Kami?</h2>
+    <div class="features">
+      <div class="feature"><i class="fas fa-leaf"></i> Segar langsung panen</div>
+      <div class="feature"><i class="fas fa-tag"></i> Harga terjangkau</div>
+      <div class="feature"><i class="fas fa-shield-alt"></i> Bebas pestisida</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Form Pemesanan</h2>
+    <form id="orderForm">
+      <input type="text" id="name" placeholder="Nama Anda" required>
+      <input type="tel" id="phone" placeholder="Nomor WhatsApp" required>
+      <select id="product" required>
+        <option value="">-- Pilih Sayuran --</option>
+        <option value="Bayam">Bayam</option>
+        <option value="Kangkung">Kangkung</option>
+        <option value="Sawi">Sawi</option>
+      </select>
+      <button type="submit">Pesan via WhatsApp</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Dapur Hijau. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const product = document.getElementById("product").value;
+
+      if (!name || !phone || !product) {
+        alert("Semua field wajib diisi.");
+        return;
+      }
+
+      const message = `Halo! Saya ingin memesan ${product}.\nNama: ${name}\nNo HP: ${phone}`;
+      const encodedMessage = encodeURIComponent(message);
+      const waUrl = `https://wa.me/6289509309395?text=${encodedMessage}`;
+      window.open(waUrl, '_blank');
+    });
+  </script>
+</body>
+
+</html>
